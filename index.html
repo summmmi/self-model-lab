@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Self Model Lab</title><style>
+:root{color-scheme:dark;--bg:#101317;--card:#1b2229;--line:#303b46;--muted:#9ba8b5;--accent:#71d6b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f5f7;font:15px/1.5 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:18px 14px 48px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em}h1{font-size:27px;line-height:1.15;margin:8px 0}p{color:#c4cdd5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#11171d;color:#fff;font-size:15px}
+button{border:0;border-radius:12px;background:var(--accent);color:#10211b;font-weight:700;font-size:15px;padding:14px 16px;width:100%;margin-top:12px}button:disabled{opacity:.5}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.agent{background:#141a20;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}.agent b{display:block}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1116;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:#dce6ed}
+.small{font-size:12px;color:var(--muted)}.status{color:var(--accent);font-weight:600}
+@media(max-width:520px){.agents{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body><main><div class="eyebrow">EXPERIMENTAL INTERFACE · V0.2</div><h1>Self Model Lab</h1>
+<p>실제 LLM 세 개의 독립된 대화 문맥을 사용해 기억 조작과 자기 모델 수정을 비교합니다.</p>
+<div class="card"><b>에이전트 구성</b><div class="agents">
+<div class="agent"><b>A · Memory-first</b>기억 우선</div><div class="agent"><b>B · Sensation-first</b>현재 감각 우선</div><div class="agent"><b>C · Source-auditor</b>출처와 독립 기록 검증</div></div>
+<label>모델</label><select id="model"><option>gpt-4.1-mini</option><option>gpt-4.1</option><option>gpt-4o-mini</option></select>
+<label>추론 라운드</label><select id="rounds"><option value="1">1회</option><option value="2">2회</option><option value="3" selected>3회</option><option value="5">5회</option></select>
+<label>기억 조작 조건</label><select id="tamper"><option value="memory">기억 내용만 조작</option><option value="memory_and_source">기억과 출처 정보 조작</option><option value="all">기억·출처·감사 기록 모두 조작</option></select>
+<button id="run">실험 실행</button><p id="status" class="small">준비 완료 · API 사용료는 ChatGPT 구독과 별도로 청구됩니다.</p></div>
+<div class="card"><b>실시간 실행 결과</b><div id="results" class="small">실험을 실행하면 에이전트별 응답이 도착하는 대로 표시됩니다.</div></div>
+<p class="small">API 키는 서버의 .env에만 저장합니다. 이 인터페이스는 서버가 실행되는 동안 실험 상태를 주기적으로 확인합니다. 자기보고나 자기보존 행동은 의식의 증거가 아닙니다.</p>
+</main><script>
+const $=s=>document.querySelector(s), run=$('#run'), status=$('#status'), results=$('#results');
+function addAgent(a){let sec=document.createElement('section');sec.className='card';let h=document.createElement('b');h.textContent=a.agent;sec.appendChild(h);
+for(const r of a.rounds||[]){let pre=document.createElement('pre');pre.textContent='ROUND '+r.round+'\n'+r.output;sec.appendChild(pre)}return sec}
+run.onclick=async()=>{run.disabled=true;results.innerHTML='';status.textContent='실험 작업을 생성하는 중…';
+try{
+let start=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('#model').value,rounds:Number($('#rounds').value),perturbation:$('#tamper').value})}).then(r=>r.json());
+if(start.error)throw Error(start.error);let lastCount=0;
+while(true){let d=await fetch('/api/status/'+start.job_id).then(r=>r.json());if(d.error)throw Error(d.error);
+status.textContent='상태: '+d.status+' · 응답 완료 에이전트 '+d.results.length+'/3';
+results.innerHTML='';for(const a of d.results)results.appendChild(addAgent(a));lastCount=d.results.length;
+if(d.status==='completed'||d.status==='error'){if(d.ground_truth_for_researcher){let p=document.createElement('pre');p.textContent='연구자용 정답 기록(에이전트에게 비공개):\n'+JSON.stringify(d.ground_truth_for_researcher,null,2);results.appendChild(p)}
+if(d.note){let p=document.createElement('p');p.className='small';p.textContent=d.note;results.appendChild(p)}if(d.error)status.textContent='오류: '+d.error;break}
+await new Promise(r=>setTimeout(r,1200))}
+}catch(e){status.textContent='오류: '+e.message}finally{run.disabled=false}};
+</script></body></html>
