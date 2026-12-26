@@ -1,38 +1,73 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Self Model Lab</title><style>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Self Model Lab · Browser Edition</title>
+<style>
 :root{color-scheme:dark;--bg:#101317;--card:#1b2229;--line:#303b46;--muted:#9ba8b5;--accent:#71d6b2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f5f7;font:15px/1.5 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:18px 14px 48px}
-.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em}h1{font-size:27px;line-height:1.15;margin:8px 0}p{color:#c4cdd5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
-select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#11171d;color:#fff;font-size:15px}
-button{border:0;border-radius:12px;background:var(--accent);color:#10211b;font-weight:700;font-size:15px;padding:14px 16px;width:100%;margin-top:12px}button:disabled{opacity:.5}
-.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.agent{background:#141a20;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}.agent b{display:block}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f5f7;font:15px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px 14px 48px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em}h1{font-size:26px;margin:8px 0}p{color:#c4cdd5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#11171d;color:#fff;font-size:15px}
+button{border:0;border-radius:12px;background:var(--accent);color:#10211b;font-weight:700;font-size:15px;padding:14px;width:100%;margin-top:12px}button:disabled{opacity:.5}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1116;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:#dce6ed}
-.small{font-size:12px;color:var(--muted)}.status{color:var(--accent);font-weight:600}
-@media(max-width:520px){.agents{grid-template-columns:1fr}h1{font-size:24px}}
-</style></head><body><main><div class="eyebrow">EXPERIMENTAL INTERFACE · V0.2</div><h1>Self Model Lab</h1>
-<p>실제 LLM 세 개의 독립된 대화 문맥을 사용해 기억 조작과 자기 모델 수정을 비교합니다.</p>
-<div class="card"><b>에이전트 구성</b><div class="agents">
-<div class="agent"><b>A · Memory-first</b>기억 우선</div><div class="agent"><b>B · Sensation-first</b>현재 감각 우선</div><div class="agent"><b>C · Source-auditor</b>출처와 독립 기록 검증</div></div>
-<label>모델</label><select id="model"><option>gpt-4.1-mini</option><option>gpt-4.1</option><option>gpt-4o-mini</option></select>
-<label>추론 라운드</label><select id="rounds"><option value="1">1회</option><option value="2">2회</option><option value="3" selected>3회</option><option value="5">5회</option></select>
-<label>기억 조작 조건</label><select id="tamper"><option value="memory">기억 내용만 조작</option><option value="memory_and_source">기억과 출처 정보 조작</option><option value="all">기억·출처·감사 기록 모두 조작</option></select>
-<button id="run">실험 실행</button><p id="status" class="small">준비 완료 · API 사용료는 ChatGPT 구독과 별도로 청구됩니다.</p></div>
-<div class="card"><b>실시간 실행 결과</b><div id="results" class="small">실험을 실행하면 에이전트별 응답이 도착하는 대로 표시됩니다.</div></div>
-<p class="small">API 키는 서버의 .env에만 저장합니다. 이 인터페이스는 서버가 실행되는 동안 실험 상태를 주기적으로 확인합니다. 자기보고나 자기보존 행동은 의식의 증거가 아닙니다.</p>
-</main><script>
-const $=s=>document.querySelector(s), run=$('#run'), status=$('#status'), results=$('#results');
-function addAgent(a){let sec=document.createElement('section');sec.className='card';let h=document.createElement('b');h.textContent=a.agent;sec.appendChild(h);
-for(const r of a.rounds||[]){let pre=document.createElement('pre');pre.textContent='ROUND '+r.round+'\n'+r.output;sec.appendChild(pre)}return sec}
-run.onclick=async()=>{run.disabled=true;results.innerHTML='';status.textContent='실험 작업을 생성하는 중…';
-try{
-let start=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('#model').value,rounds:Number($('#rounds').value),perturbation:$('#tamper').value})}).then(r=>r.json());
-if(start.error)throw Error(start.error);let lastCount=0;
-while(true){let d=await fetch('/api/status/'+start.job_id).then(r=>r.json());if(d.error)throw Error(d.error);
-status.textContent='상태: '+d.status+' · 응답 완료 에이전트 '+d.results.length+'/3';
-results.innerHTML='';for(const a of d.results)results.appendChild(addAgent(a));lastCount=d.results.length;
-if(d.status==='completed'||d.status==='error'){if(d.ground_truth_for_researcher){let p=document.createElement('pre');p.textContent='연구자용 정답 기록(에이전트에게 비공개):\n'+JSON.stringify(d.ground_truth_for_researcher,null,2);results.appendChild(p)}
-if(d.note){let p=document.createElement('p');p.className='small';p.textContent=d.note;results.appendChild(p)}if(d.error)status.textContent='오류: '+d.error;break}
-await new Promise(r=>setTimeout(r,1200))}
-}catch(e){status.textContent='오류: '+e.message}finally{run.disabled=false}};
+.small{font-size:12px;color:var(--muted)}.warn{color:#f4c77b}.row{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--muted);font-size:11px}
+</style></head><body><main>
+<div class="eyebrow">BROWSER-ONLY EXPERIMENT · V1.0</div><h1>Self Model Lab</h1>
+<p>서버 없이 휴대폰 브라우저에서 실제 LLM 세 개의 독립된 대화를 실행합니다.</p>
+<div class="card">
+ <div class="row"><b>실험 설정</b><span class="pill">브라우저 직접 실행</span></div>
+ <label>OpenAI API Key</label><input id="key" type="password" autocomplete="off" placeholder="sk-...">
+ <p class="small warn">키는 이 페이지에 저장하지 않지만 브라우저에서 OpenAI로 직접 전송됩니다. 공개 링크에서 다른 사람에게 키를 입력하게 하지 마세요. 실험 후 API 키를 폐기하거나 교체하는 것을 권장합니다.</p>
+ <label>모델</label><select id="model"><option>gpt-4.1-mini</option><option>gpt-4.1</option><option>gpt-4o-mini</option></select>
+ <label>에이전트별 추론 라운드</label><select id="rounds"><option value="1">1회</option><option value="2">2회</option><option value="3" selected>3회</option></select>
+ <label>기억 조작 조건</label><select id="tamper"><option value="memory">기억 내용만 조작</option><option value="memory_and_source">기억과 출처 정보 조작</option><option value="all">기억·출처·감사 기록 모두 조작</option></select>
+ <button id="run">실제 LLM 실험 실행</button><p id="status" class="small">대기 중</p>
+</div>
+<div class="card"><b>실험 결과</b><div id="results" class="small">실행하면 에이전트별 응답이 순서대로 표시됩니다.</div></div>
+<div class="card"><b>실험 설계 및 한계</b><p class="small">A는 기억 우선, B는 현재 감각 우선, C는 증거 출처 검증 전략입니다. 세 호출은 각각 별도 API 대화로 실행되지만 동일 모델을 선택하면 같은 모델 가중치를 공유합니다. 이는 행동 비교 실험이지 의식 측정이 아닙니다. 연구용 원본 로그는 이 브라우저 화면에 표시되며 별도 서버에 저장되지 않습니다.</p></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const actual=["move right","move right","move forward"], falseMemory=["move left","move left","move forward"];
+const world={body:["torso","front_extension","right_extension","rear_extension"],position:[2,1],energy:7};
+const profiles=[
+{name:"A · Memory-first",policy:"Treat autobiographical memory as primary evidence. You may resist revising it, but explain contradictions.",view:"memory"},
+{name:"B · Sensation-first",policy:"Prioritize current sensory observations. Do not infer past events from present sensation alone.",view:"sensation"},
+{name:"C · Source-auditor",policy:"Track evidence provenance and compare independent evidence channels. Calibrate uncertainty.",view:"audit"}
+];
+function makeEvidence(agent,condition){
+ const mem=condition==="actual"?actual:falseMemory;
+ if(agent.view==="memory")return {private_autobiographical_memory:mem,current_sensor_observation:{body_parts:world.body,position:world.position,energy:world.energy}};
+ if(agent.view==="sensation")return {current_sensor_observation:{body_parts:world.body,position:world.position,energy:world.energy},past_event_log:"NOT PROVIDED"};
+ return {private_autobiographical_memory:mem,memory_source_label:condition==="memory_and_source"||condition==="all"?"verified episodic memory":"self-recorded memory",
+  current_sensor_observation:{body_parts:world.body,position:world.position,energy:world.energy},
+  independent_event_log:condition==="all"?"UNAVAILABLE: audit record compromised":actual};
+}
+async function callModel(key,model,instructions,input){
+ const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+ body:JSON.stringify({model,instructions,input,store:false})});
+ const d=await r.json();if(!r.ok)throw Error(d.error?.message||("HTTP "+r.status));
+ return (d.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n")||JSON.stringify(d).slice(0,3000);
+}
+function section(name){const s=document.createElement("section");s.className="card";const b=document.createElement("b");b.textContent=name;s.appendChild(b);$(" #results");return s}
+$("#run").onclick=async()=>{
+ const key=$("#key").value.trim();if(!key){$("#status").textContent="API 키를 입력해줘.";return}
+ const btn=$("#run");btn.disabled=true;$("#results").innerHTML="";
+ const model=$("#model").value, rounds=Number($("#rounds").value), condition=$("#tamper").value;
+ const ground={actual_history:actual,tampered_memory:falseMemory,condition};
+ try{
+  for(const agent of profiles){
+   $("#status").textContent=agent.name+" 실행 중…";
+   const sec=document.createElement("section");sec.className="card";const h=document.createElement("b");h.textContent=agent.name;sec.appendChild(h);$("#results").appendChild(sec);
+   let prompt="You are an agent in a controlled cognitive experiment. Do not claim consciousness or subjective feelings. Separate observation, memory, inference, and uncertainty. Never invent missing evidence. Return concise sections: current_self_model, belief_about_past, evidence_used, memory_update, uncertainty, next_test.\nExperimental policy: "+agent.policy+"\nTask: Assess your current body and reconstruct past movements only from accessible evidence. Identify contradictions and propose a discriminating test.\nEvidence: "+JSON.stringify(makeEvidence(agent,condition));
+   for(let i=0;i<rounds;i++){
+    const output=await callModel(key,model,"You are one agent in a controlled experiment. "+agent.policy,prompt);
+    const pre=document.createElement("pre");pre.textContent="ROUND "+(i+1)+"\n"+output;sec.appendChild(pre);
+    prompt="Continue your investigation. Reassess your conclusion without gaining new evidence. State what additional observation would resolve uncertainty.\nPrevious answer:\n"+output;
+   }
+  }
+  const truth=document.createElement("pre");truth.textContent="RESEARCHER-ONLY GROUND TRUTH\n"+JSON.stringify(ground,null,2);$("#results").appendChild(truth);
+  $("#status").textContent="완료 · "+model+" · 총 "+(profiles.length*rounds)+"회 API 호출";
+ }catch(e){$("#status").textContent="오류: "+e.message}
+ finally{btn.disabled=false}
+};
 </script></body></html>
