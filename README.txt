@@ -1,14 +1,20 @@
-Self Model Lab — static browser edition
+SELF MODEL LAB V3.0 — Research Workbench
 
-Deploy using GitHub Pages from a public repository:
-1. Create a GitHub account and a new PUBLIC repository.
-2. Upload index.html to the repository root.
-3. Repository Settings -> Pages -> Deploy from a branch -> main / root -> Save.
-4. Wait for GitHub Pages URL, then open it on your phone.
+WHAT THIS IS
+A browser-only, deterministic, inspectable toy agent architecture for testing causal hypotheses about functional mechanisms related to consciousness theories. It does not test or prove subjective experience and does not call an LLM. There is no API key and no token cost.
 
-Important security:
-- This is a static page. The user enters their OpenAI API key into the browser and it is sent directly to api.openai.com.
-- The key is not embedded in the repository and is not saved by this page, but browser memory/network requests can expose it to the device/browser environment. Do not use a key with broad privileges or billing limits you cannot afford. Create a dedicated restricted key and revoke it after testing.
-- The page is public; anyone can load the app but cannot call the API without their own key.
-- API billing is separate from ChatGPT subscription.
-- Browser-only direct API calls may be blocked by provider/browser CORS policy or organization settings. If so, a backend is required.
+MODULES
+Perception, recurrent update, global workspace, higher-order monitor, attention schema, temporal memory, body coupling, action planner, value regulation (conceptual label; current simulator implements only limited state variables).
+
+INTERVENTIONS
+Recurrent processing, workspace broadcast, higher-order monitoring, attention schema, temporal memory, sensorimotor coupling. Paired batch runner executes baseline and intervention with matched seeds, exports JSON/CSV.
+
+DEPLOY
+Replace the repository-root index.html with this ZIP's index.html and commit. GitHub Pages will publish it at the existing project URL.
+
+IMPORTANT SCIENTIFIC LIMITATIONS
+- This is an explicit toy computational model, not a neural model or LLM.
+- Module names are theory-inspired operationalizations, not faithful implementations of full theories.
+- The simulator currently has a simple 2D point agent and deterministic dynamics. It is useful for validating the experiment workflow and causal intervention instrumentation, not for making claims about consciousness.
+- Batch outcomes are determined by the simulator's equations. They are not empirical findings about AI systems.
+- Before research claims, define preregistered predictions, implement independent and selective interventions, validate that control conditions match input/compute budgets, and replicate on an inspectable model and/or real agent architecture.

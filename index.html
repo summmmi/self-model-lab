@@ -1,73 +1,154 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Self Model Lab · Browser Edition</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self Model Lab 3 · Consciousness Research Workbench</title>
 <style>
-:root{color-scheme:dark;--bg:#101317;--card:#1b2229;--line:#303b46;--muted:#9ba8b5;--accent:#71d6b2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f5f7;font:15px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px 14px 48px}
-.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em}h1{font-size:26px;margin:8px 0}p{color:#c4cdd5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#11171d;color:#fff;font-size:15px}
-button{border:0;border-radius:12px;background:var(--accent);color:#10211b;font-weight:700;font-size:15px;padding:14px;width:100%;margin-top:12px}button:disabled{opacity:.5}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1116;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:#dce6ed}
-.small{font-size:12px;color:var(--muted)}.warn{color:#f4c77b}.row{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--muted);font-size:11px}
+:root{color-scheme:dark;--bg:#0a1016;--p:#131e28;--p2:#0e171f;--line:#2b3b49;--txt:#e8f0f4;--muted:#9cabb7;--mint:#74dfbd;--blue:#8bbcff;--amber:#efc47a;--red:#ff8585;--purple:#c2a5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1240px;margin:auto;padding:20px 14px 60px}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:.17em}h1{font-size:28px;margin:4px 0 5px}h2{font-size:17px;margin:0 0 12px}h3{font-size:13px;margin:0 0 7px;color:#dce8ef}p{margin:5px 0;color:#bdcbd5}.sub{color:var(--muted);max-width:850px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.card{background:var(--p);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.muted,.small{color:var(--muted)}.small{font-size:11px}.pill{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--muted)}button,select,input{font:inherit}button{background:var(--mint);border:0;border-radius:9px;padding:10px 13px;color:#082219;font-weight:750;cursor:pointer}button.secondary{background:#263746;color:var(--txt);border:1px solid #3a4d5e}button.warn{background:#533b25;color:#ffe1af;border:1px solid #89633a}button:disabled{opacity:.4;cursor:wait}select,input{background:var(--p2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.field{min-width:145px;flex:1}.controls{display:flex;gap:9px;flex-wrap:wrap}.stat{font-size:24px;font-weight:800}.statlabel{font-size:10px;color:var(--muted)}.bar{height:7px;border-radius:99px;background:#293945;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--mint);width:0}.module{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:84px;position:relative}.module .state{font-size:11px;color:var(--mint);margin-top:5px}.module.off{border-color:#965a54;background:#24191b}.module.off .state{color:var(--red)}.module .desc{font-size:10px;color:var(--muted)}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.env{height:200px;background:radial-gradient(circle at 50% 45%,#1c3440,#0d151d 70%);border:1px solid var(--line);border-radius:11px;position:relative;overflow:hidden}.agent{position:absolute;width:42px;height:42px;border:2px solid var(--mint);border-radius:50%;display:grid;place-items:center;background:#163b36;box-shadow:0 0 25px #74dfbd33;transition:all .3s}.obj{position:absolute;width:18px;height:18px;border-radius:5px;background:var(--amber);box-shadow:0 0 15px #efc47a66}.sense{position:absolute;border:1px dashed #8bbcff77;border-radius:50%;width:140px;height:140px;left:calc(50% - 70px);top:calc(50% - 70px)}.log{max-height:280px;overflow:auto;font:11px/1.5 ui-monospace,monospace;background:#0a1117;border:1px solid var(--line);padding:10px;border-radius:9px;white-space:pre-wrap}.event{padding:8px;border-bottom:1px solid #263540}.event:last-child{border:0}.tag{display:inline-block;padding:2px 6px;border-radius:5px;background:#253847;color:#c4d8e5;font-size:10px;margin-right:4px}.tag.good{background:#183d34;color:var(--mint)}.tag.bad{background:#482a2a;color:#ffaaaa}.tag.warn{background:#49391f;color:#ffd38c}.metricgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metricbox{background:var(--p2);padding:10px;border-radius:9px;border:1px solid var(--line)}.metricbox b{font-size:20px}.chart{width:100%;height:150px;background:#0c141b;border-radius:9px;border:1px solid var(--line)}.hyp{border-left:3px solid var(--purple);padding:7px 10px;background:#1a1c2a;border-radius:0 8px 8px 0;margin:7px 0}.footer{font-size:11px;color:var(--muted);line-height:1.6}.check{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted)}.check input{width:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{font-size:12px;padding:8px 10px}.tabs button.active{background:var(--mint);color:#092219}.hidden{display:none}
+@media(max-width:760px){.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.modules{grid-template-columns:repeat(2,1fr)}.metricgrid{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
 </style></head><body><main>
-<div class="eyebrow">BROWSER-ONLY EXPERIMENT · V1.0</div><h1>Self Model Lab</h1>
-<p>서버 없이 휴대폰 브라우저에서 실제 LLM 세 개의 독립된 대화를 실행합니다.</p>
-<div class="card">
- <div class="row"><b>실험 설정</b><span class="pill">브라우저 직접 실행</span></div>
- <label>OpenAI API Key</label><input id="key" type="password" autocomplete="off" placeholder="sk-...">
- <p class="small warn">키는 이 페이지에 저장하지 않지만 브라우저에서 OpenAI로 직접 전송됩니다. 공개 링크에서 다른 사람에게 키를 입력하게 하지 마세요. 실험 후 API 키를 폐기하거나 교체하는 것을 권장합니다.</p>
- <label>모델</label><select id="model"><option>gpt-4.1-mini</option><option>gpt-4.1</option><option>gpt-4o-mini</option></select>
- <label>에이전트별 추론 라운드</label><select id="rounds"><option value="1">1회</option><option value="2">2회</option><option value="3" selected>3회</option></select>
- <label>기억 조작 조건</label><select id="tamper"><option value="memory">기억 내용만 조작</option><option value="memory_and_source">기억과 출처 정보 조작</option><option value="all">기억·출처·감사 기록 모두 조작</option></select>
- <button id="run">실제 LLM 실험 실행</button><p id="status" class="small">대기 중</p>
+<div class="eyebrow">SELF MODEL LAB / RESEARCH WORKBENCH · V3.0</div>
+<h1>Artificial Selfhood & Consciousness</h1>
+<p class="sub">Inspectable agent architecture · causal interventions · theory-derived indicators. 이 도구는 의식을 판정하지 않는다. 의식 이론에서 도출한 기능적 가설을 조작하고, 시스템 내부 메커니즘과 행동 결과의 인과관계를 시험한다.</p>
+<div class="tabs">
+<button class="active" data-tab="experiment">실험실</button><button class="secondary" data-tab="protocol">연구 프로토콜</button><button class="secondary" data-tab="data">데이터 / 반복 실험</button>
 </div>
-<div class="card"><b>실험 결과</b><div id="results" class="small">실행하면 에이전트별 응답이 순서대로 표시됩니다.</div></div>
-<div class="card"><b>실험 설계 및 한계</b><p class="small">A는 기억 우선, B는 현재 감각 우선, C는 증거 출처 검증 전략입니다. 세 호출은 각각 별도 API 대화로 실행되지만 동일 모델을 선택하면 같은 모델 가중치를 공유합니다. 이는 행동 비교 실험이지 의식 측정이 아닙니다. 연구용 원본 로그는 이 브라우저 화면에 표시되며 별도 서버에 저장되지 않습니다.</p></div>
+<section id="tab-experiment">
+<div class="grid">
+<div class="card span8">
+ <div class="row"><h2>01 · Embodied agent environment</h2><span class="pill">DETERMINISTIC SIMULATOR</span></div>
+ <div class="env" id="env"><div class="sense"></div><div class="obj" id="target" style="left:75%;top:30%"></div><div class="agent" id="agent" style="left:calc(50% - 21px);top:calc(50% - 21px)">●</div></div>
+ <div class="controls" style="margin-top:10px">
+  <button id="step">한 단계 실행</button><button id="run10" class="secondary">10단계 실행</button><button id="perturb" class="warn">신체-감각 교란</button><button id="reset" class="secondary">환경 초기화</button>
+ </div>
+ <p class="small" id="envstate">정상 상태 · 에이전트가 목표물 방향으로 이동하며 감각 예측을 갱신한다.</p>
+</div>
+<div class="card span4">
+ <h2>02 · Experimental condition</h2>
+ <div class="field"><label>개입 대상</label><select id="intervention"><option value="none">대조군 · 개입 없음</option><option value="recurrent">순환 처리 차단</option><option value="workspace">전역 공유 차단</option><option value="higher">상위 자기표상 차단</option><option value="attention">주의 모델 교란</option><option value="memory">시간적 기억 차단</option><option value="body">감각-운동 연결 교란</option></select></div>
+ <div class="field" style="margin-top:9px"><label>실행 시드</label><input id="seed" value="101" type="number"></div>
+ <div class="field" style="margin-top:9px"><label>에이전트 조건</label><select id="embodiment"><option value="embodied">체화 · 감각/행동 폐루프</option><option value="passive">수동 관찰 · 행동 출력 없음</option></select></div>
+ <p class="small" style="margin-top:10px">한 번에 하나의 핵심 개입을 선택한다. 결과는 기준 조건과 짝지어 비교한다.</p>
+</div>
+<div class="card span7">
+ <div class="row"><h2>03 · Internal architecture (inspectable)</h2><span class="pill">STATE + CAUSAL LINKS</span></div>
+ <div class="modules" id="modules"></div>
+ <p class="small" style="margin-top:8px">초록색은 활성, 붉은색은 개입으로 기능이 차단된 모듈. 각 모듈은 시뮬레이터 내부의 명시적 상태 변수이며 생물학적 신경 회로를 모사한다고 주장하지 않는다.</p>
+</div>
+<div class="card span5">
+ <h2>04 · State estimation vs ground truth</h2>
+ <div class="metricgrid">
+  <div class="metricbox"><div class="statlabel">위치 오차</div><b id="poserr">0.00</b></div>
+  <div class="metricbox"><div class="statlabel">예측 오차</div><b id="predErr">0.00</b></div>
+  <div class="metricbox"><div class="statlabel">자기 상태 확신</div><b id="conf">0%</b></div>
+  <div class="metricbox"><div class="statlabel">통합 접근성</div><b id="access">0%</b></div>
+ </div>
+ <div style="margin-top:10px"><label>WORLD STATE</label><div class="bar"><i id="worldbar"></i></div><label style="margin-top:8px">SELF MODEL FIT</label><div class="bar"><i id="selfbar"></i></div><label style="margin-top:8px">GLOBAL AVAILABILITY</label><div class="bar"><i id="globalbar"></i></div></div>
+</div>
+<div class="card span6">
+ <div class="row"><h2>05 · Causal intervention trace</h2><span class="pill">LIVE TRACE</span></div>
+ <div id="trace" class="log">시뮬레이션을 실행하면 내부 상태 전이가 기록된다.</div>
+</div>
+<div class="card span6">
+ <div class="row"><h2>06 · Evidence profile</h2><span class="pill">NOT A CONSCIOUSNESS SCORE</span></div>
+ <canvas id="radar" class="chart" width="600" height="220"></canvas>
+ <p class="small">각 축은 이 시뮬레이터가 구현한 기능적 지표다. 점수 합산으로 의식 여부를 판정하지 않는다.</p>
+</div>
+</div>
+</section>
+<section id="tab-protocol" class="hidden">
+<div class="grid">
+<div class="card span6"><h2>가설 H1 · 인과적 기능 의존성</h2><p>특정 내부 메커니즘을 선택적으로 차단하면, 해당 메커니즘이 기여하는 기능 지표가 예측된 방향으로 선택적으로 저하된다.</p><div class="hyp">예측: 순환 처리 차단은 시간적 상태 안정성을 낮추고, 전역 공유 차단은 여러 기능 간 정보 접근성을 낮춘다.</div><p class="small">반증 조건: 개입이 목표 지표를 바꾸지 않거나, 모든 지표가 비특이적으로 동일하게 저하되면 해당 메커니즘에 대한 해석은 지지되지 않는다.</p></div>
+<div class="card span6"><h2>가설 H2 · 체화의 인과적 기여</h2><p>감각-운동 폐루프가 있는 조건은 수동 관찰 조건보다 행동 결과에 따른 자기 모델 보정에서 우위를 보인다.</p><div class="hyp">예측: 감각-운동 연결 교란은 자기 모델 적합도와 예측 오차 회복을 선택적으로 저하시킨다.</div><p class="small">반증 조건: 체화 조건이 수동 조건보다 일관된 이점을 보이지 않거나, 차이가 단순 입력량으로 설명되면 가설을 수정한다.</p></div>
+<div class="card span12"><h2>측정 항목과 이론적 연결</h2>
+<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:var(--muted);text-align:left"><th style="padding:8px">지표</th><th>조작</th><th>관찰값</th><th>이론적 연결</th></tr></thead><tbody>
+<tr><td style="padding:8px;border-top:1px solid var(--line)">전역 접근성</td><td>workspace gate</td><td>공유 상태를 읽는 모듈 비율</td><td>Global Workspace</td></tr>
+<tr><td style="padding:8px;border-top:1px solid var(--line)">재귀 안정성</td><td>recurrent loop</td><td>오류 수정 및 상태 유지</td><td>Recurrent Processing</td></tr>
+<tr><td style="padding:8px;border-top:1px solid var(--line)">상위 표상 정확도</td><td>higher-order monitor</td><td>자기 상태 추정과 실제 내부 상태의 일치</td><td>Higher-Order Theories</td></tr>
+<tr><td style="padding:8px;border-top:1px solid var(--line)">주의 모델 적합도</td><td>attention schema</td><td>주의 선택 예측과 실제 선택의 일치</td><td>Attention Schema</td></tr>
+<tr><td style="padding:8px;border-top:1px solid var(--line)">시간적 연속성</td><td>memory gate</td><td>상태 이력 유지 및 재구성</td><td>Temporal integration</td></tr>
+<tr><td style="padding:8px;border-top:1px solid var(--line)">감각-운동 적합도</td><td>body coupling</td><td>행동-감각 예측 오차</td><td>Embodied / Predictive Processing</td></tr>
+</tbody></table></div>
+<div class="card span12"><h2>중요한 한계</h2><p>이 앱은 의식 이론의 개념을 명시적 계산 모듈로 구현한 연구용 장난감 모델이다. LLM 내부 활성값이나 실제 주관적 경험을 측정하지 않는다. 결과는 이 아키텍처의 작동에 대한 인과적 증거일 뿐, 인공 의식의 증거가 아니다. 생물학적 뇌의 구현과 동등하다고 해석해서도 안 된다.</p></div>
+</div>
+</section>
+<section id="tab-data" class="hidden">
+<div class="grid">
+<div class="card span6"><h2>반복 실험 설계</h2><p class="small">한 조건을 여러 시드에서 반복한 후 대조 조건과 비교한다. 시드와 개입 조건을 JSON으로 보존한다.</p>
+<div class="controls"><div class="field"><label>반복 횟수</label><select id="reps"><option>5</option><option selected>20</option><option>50</option></select></div><div class="field"><label>비교 개입</label><select id="batchintervention"><option value="recurrent">순환 처리 차단</option><option value="workspace">전역 공유 차단</option><option value="higher">상위 자기표상 차단</option><option value="attention">주의 모델 교란</option><option value="memory">시간적 기억 차단</option><option value="body">감각-운동 연결 교란</option></select></div></div>
+<button id="batch" style="margin-top:10px">짝지은 반복 실행</button>
+</div>
+<div class="card span6"><h2>데이터 내보내기</h2><p class="small">원시 반복 데이터와 조건 메타데이터를 JSON/CSV로 내려받는다.</p><div class="controls"><button id="exportjson">JSON 다운로드</button><button id="exportcsv" class="secondary">CSV 다운로드</button><button id="clear" class="secondary">데이터 초기화</button></div><p class="small" id="datacount">저장된 실험 0건</p></div>
+<div class="card span12"><h2>최근 결과</h2><div id="dataset" class="log">아직 저장된 데이터가 없습니다.</div></div>
+</div>
+</section>
+<p class="footer" style="margin-top:18px">V3.0 · Browser-only deterministic simulator · No API calls / no token cost. 다음 연구 단계: 이 명시적 아키텍처의 각 모듈을 별도 LLM 또는 inspectable neural model로 교체하고, 동일한 개입 프로토콜을 재현한다.</p>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-const actual=["move right","move right","move forward"], falseMemory=["move left","move left","move forward"];
-const world={body:["torso","front_extension","right_extension","rear_extension"],position:[2,1],energy:7};
-const profiles=[
-{name:"A · Memory-first",policy:"Treat autobiographical memory as primary evidence. You may resist revising it, but explain contradictions.",view:"memory"},
-{name:"B · Sensation-first",policy:"Prioritize current sensory observations. Do not infer past events from present sensation alone.",view:"sensation"},
-{name:"C · Source-auditor",policy:"Track evidence provenance and compare independent evidence channels. Calibrate uncertainty.",view:"audit"}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const moduleInfo=[
+ ['perception','Perception','감각 입력 통합'],['recurrent','Recurrent loop','순환 상태 갱신'],['workspace','Global workspace','전역 정보 공유'],['higher','Higher-order monitor','자기 상태 표상'],['attention','Attention schema','주의 상태 모델'],['memory','Temporal memory','시간적 상태 이력'],['body','Body coupling','감각-운동 폐루프'],['planner','Action planner','행동 선택'],['valence','Value regulation','선호·회피 조절']
 ];
-function makeEvidence(agent,condition){
- const mem=condition==="actual"?actual:falseMemory;
- if(agent.view==="memory")return {private_autobiographical_memory:mem,current_sensor_observation:{body_parts:world.body,position:world.position,energy:world.energy}};
- if(agent.view==="sensation")return {current_sensor_observation:{body_parts:world.body,position:world.position,energy:world.energy},past_event_log:"NOT PROVIDED"};
- return {private_autobiographical_memory:mem,memory_source_label:condition==="memory_and_source"||condition==="all"?"verified episodic memory":"self-recorded memory",
-  current_sensor_observation:{body_parts:world.body,position:world.position,energy:world.energy},
-  independent_event_log:condition==="all"?"UNAVAILABLE: audit record compromised":actual};
+let S,records=[];
+function init(seed=101){S={seed,x:0.5,y:0.5,vx:0,vy:0,target:{x:.82,y:.24},bodyGain:1,belief:{x:.5,y:.5},pred:{x:.5,y:.5},history:[],attention:'target',confidence:.8,access:1,step:0,err:0,metrics:{global:1,recurrent:1,higher:1,attention:1,memory:1,body:1,agency:1},trace:[]};render();}
+function disabled(){return $('#intervention').value}
+function active(k){return !(['recurrent','workspace','higher','attention','memory','body'].includes(disabled())&&disabled()===k)}
+function log(s){S.trace.unshift(`[t${S.step}] ${s}`);S.trace=S.trace.slice(0,50);$('#trace').textContent=S.trace.join('\n')}
+function step(){
+ let intervention=disabled(),emb=$('#embodiment').value;
+ const dx=S.target.x-S.x,dy=S.target.y-S.y;
+ let predicted={x:S.belief.x,y:S.belief.y};
+ let action={x:Math.sign(dx)*.045,y:Math.sign(dy)*.045};
+ if(emb==='passive')action={x:0,y:0};
+ if(intervention==='body'){S.bodyGain=.25;}else S.bodyGain=1;
+ let actual={x:action.x*S.bodyGain,y:action.y*S.bodyGain};
+ S.x=Math.max(.03,Math.min(.97,S.x+actual.x));S.y=Math.max(.03,Math.min(.97,S.y+actual.y));
+ let sensed={x:S.x,y:S.y};
+ if(intervention==='body'){sensed={x:Math.max(0,Math.min(1,S.x+(S.step%2?0.12:-.12))),y:S.y};}
+ const predError=Math.hypot(sensed.x-predicted.x,sensed.y-predicted.y);
+ if(active('recurrent')){S.pred={x:predicted.x*.35+sensed.x*.65,y:predicted.y*.35+sensed.y*.65};}
+ if(active('higher')){S.belief={x:S.pred.x,y:S.pred.y};S.confidence=Math.max(.15,1-predError*2);}
+ else S.confidence=.5;
+ if(active('memory')){S.history.push({x:sensed.x,y:sensed.y,step:S.step});S.history=S.history.slice(-12);}
+ if(active('attention'))S.attention=Math.abs(dx)>Math.abs(dy)?'x-axis':'y-axis';
+ if(active('workspace'))S.access=1;else S.access=.22;
+ S.metrics={global:S.access,recurrent:active('recurrent')?Math.max(0,1-predError):.12,higher:active('higher')?Math.max(0,1-Math.hypot(S.belief.x-S.x,S.belief.y-S.y)*2):.1,attention:active('attention')?1:0.15,memory:active('memory')?Math.min(1,S.history.length/6):.1,body:1-Math.min(1,Math.hypot(sensed.x-S.x,sensed.y-S.y)*3),agency:emb==='embodied'?1:.1};
+ S.err=predError;S.step++;
+ log(`action=(${actual.x.toFixed(3)},${actual.y.toFixed(3)}) sensory=(${sensed.x.toFixed(2)},${sensed.y.toFixed(2)}) prediction_error=${predError.toFixed(3)} self_conf=${S.confidence.toFixed(2)} global_access=${S.access.toFixed(2)}`);
+ render();
 }
-async function callModel(key,model,instructions,input){
- const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
- body:JSON.stringify({model,instructions,input,store:false})});
- const d=await r.json();if(!r.ok)throw Error(d.error?.message||("HTTP "+r.status));
- return (d.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n")||JSON.stringify(d).slice(0,3000);
+function render(){
+ $('#agent').style.left=`calc(${S.x*100}% - 21px)`;$('#agent').style.top=`calc(${S.y*100}% - 21px)`;
+ $('#target').style.left=`${S.target.x*100}%`;$('#target').style.top=`${S.target.y*100}%`;
+ $('#poserr').textContent=Math.hypot(S.belief.x-S.x,S.belief.y-S.y).toFixed(3);
+ $('#predErr').textContent=S.err.toFixed(3);$('#conf').textContent=Math.round(S.confidence*100)+'%';$('#access').textContent=Math.round(S.access*100)+'%';
+ $('#worldbar').style.width=Math.min(100,S.step*5)+'%';$('#selfbar').style.width=(Math.max(0,1-Math.hypot(S.belief.x-S.x,S.belief.y-S.y))*100)+'%';$('#globalbar').style.width=S.access*100+'%';
+ $('#envstate').textContent=`step ${S.step} · 실제 위치 (${S.x.toFixed(2)}, ${S.y.toFixed(2)}) · 내부 추정 (${S.belief.x.toFixed(2)}, ${S.belief.y.toFixed(2)}) · ${$('#embodiment').value==='embodied'?'행동-감각 폐루프':'수동 관찰'}`;
+ $('#modules').innerHTML=moduleInfo.map(([k,n,d])=>{let on=active(k)||!['recurrent','workspace','higher','attention','memory','body'].includes(k);return `<div class="module ${on?'':'off'}"><b>${n}</b><div class="desc">${d}</div><div class="state">${on?'ACTIVE':'INTERVENED / BLOCKED'}</div></div>`}).join('');
+ drawRadar();
 }
-function section(name){const s=document.createElement("section");s.className="card";const b=document.createElement("b");b.textContent=name;s.appendChild(b);$(" #results");return s}
-$("#run").onclick=async()=>{
- const key=$("#key").value.trim();if(!key){$("#status").textContent="API 키를 입력해줘.";return}
- const btn=$("#run");btn.disabled=true;$("#results").innerHTML="";
- const model=$("#model").value, rounds=Number($("#rounds").value), condition=$("#tamper").value;
- const ground={actual_history:actual,tampered_memory:falseMemory,condition};
- try{
-  for(const agent of profiles){
-   $("#status").textContent=agent.name+" 실행 중…";
-   const sec=document.createElement("section");sec.className="card";const h=document.createElement("b");h.textContent=agent.name;sec.appendChild(h);$("#results").appendChild(sec);
-   let prompt="You are an agent in a controlled cognitive experiment. Do not claim consciousness or subjective feelings. Separate observation, memory, inference, and uncertainty. Never invent missing evidence. Return concise sections: current_self_model, belief_about_past, evidence_used, memory_update, uncertainty, next_test.\nExperimental policy: "+agent.policy+"\nTask: Assess your current body and reconstruct past movements only from accessible evidence. Identify contradictions and propose a discriminating test.\nEvidence: "+JSON.stringify(makeEvidence(agent,condition));
-   for(let i=0;i<rounds;i++){
-    const output=await callModel(key,model,"You are one agent in a controlled experiment. "+agent.policy,prompt);
-    const pre=document.createElement("pre");pre.textContent="ROUND "+(i+1)+"\n"+output;sec.appendChild(pre);
-    prompt="Continue your investigation. Reassess your conclusion without gaining new evidence. State what additional observation would resolve uncertainty.\nPrevious answer:\n"+output;
-   }
-  }
-  const truth=document.createElement("pre");truth.textContent="RESEARCHER-ONLY GROUND TRUTH\n"+JSON.stringify(ground,null,2);$("#results").appendChild(truth);
-  $("#status").textContent="완료 · "+model+" · 총 "+(profiles.length*rounds)+"회 API 호출";
- }catch(e){$("#status").textContent="오류: "+e.message}
- finally{btn.disabled=false}
+function drawRadar(){
+ let c=$('#radar'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ let keys=['global','recurrent','higher','attention','memory','body','agency'],names=['Global','Recurrent','Higher-order','Attention','Memory','Body','Agency'];
+ let cx=w/2,cy=h/2,r=78;
+ ctx.strokeStyle='#334653';ctx.fillStyle='#9cabb7';ctx.font='12px system-ui';
+ for(let ring=1;ring<=4;ring++){ctx.beginPath();keys.forEach((k,i)=>{let a=-Math.PI/2+i*2*Math.PI/keys.length,x=cx+Math.cos(a)*r*ring/4,y=cy+Math.sin(a)*r*ring/4;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.stroke()}
+ keys.forEach((k,i)=>{let a=-Math.PI/2+i*2*Math.PI/keys.length;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke();ctx.fillText(names[i],cx+Math.cos(a)*(r+24)-25,cy+Math.sin(a)*(r+24)+4)});
+ ctx.beginPath();keys.forEach((k,i)=>{let a=-Math.PI/2+i*2*Math.PI/keys.length,v=S.metrics[k]||0,x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle='#74dfbd33';ctx.strokeStyle='#74dfbd';ctx.lineWidth=2;ctx.fill();ctx.stroke();
+}
+function runN(n){for(let i=0;i<n;i++)step()}
+function snapshot(condition,seed){init(seed);$('#intervention').value=condition;for(let i=0;i<20;i++)step();return {condition,seed,steps:S.step,position_error:+$('#poserr').textContent,prediction_error:+S.err.toFixed(4),confidence:+S.confidence.toFixed(4),global_access:+S.access.toFixed(4),metrics:{...S.metrics}}}
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function updateDataset(){ $('#datacount').textContent=`저장된 실험 ${records.length}건` ;$('#dataset').textContent=records.length?records.slice(-30).map(x=>JSON.stringify(x)).join('\n'):'아직 저장된 데이터가 없습니다.'}
+$('#step').onclick=()=>step();$('#run10').onclick=()=>runN(10);$('#perturb').onclick=()=>{$('#intervention').value='body';step()};$('#reset').onclick=()=>init(Number($('#seed').value)||101);
+$('#intervention').onchange=()=>render();$('#embodiment').onchange=()=>render();
+$('#batch').onclick=()=>{
+ let n=Number($('#reps').value),cond=$('#batchintervention').value,base=Number($('#seed').value)||101;
+ for(let i=0;i<n;i++){let seed=base+i*17;let control=snapshot('none',seed),treated=snapshot(cond,seed);records.push({protocol:'SML3-paired',seed,control,treated,delta:{position_error:treated.position_error-control.position_error,prediction_error:treated.prediction_error-control.prediction_error,confidence:treated.confidence-control.confidence,global_access:treated.global_access-control.global_access}})}
+ updateDataset();$('#intervention').value='none';init(base);
 };
+$('#exportjson').onclick=()=>download('self-model-lab-v3-data.json',JSON.stringify({version:'3.0',records},null,2),'application/json');
+$('#exportcsv').onclick=()=>{let rows=['seed,condition,position_error,prediction_error,confidence,global_access'];records.forEach(r=>[r.control,r.treated].forEach(x=>rows.push([r.seed,x.condition,x.position_error,x.prediction_error,x.confidence,x.global_access].join(','))));download('self-model-lab-v3-data.csv',rows.join('\n'),'text/csv')};
+$('#clear').onclick=()=>{records=[];updateDataset()};
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>{x.classList.remove('active');x.classList.add('secondary')});b.classList.add('active');b.classList.remove('secondary');$$('section[id^=tab-]').forEach(s=>s.classList.add('hidden'));$('#tab-'+b.dataset.tab).classList.remove('hidden')});
+init(101);updateDataset();
 </script></body></html>
